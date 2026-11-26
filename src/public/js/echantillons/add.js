@@ -8,7 +8,6 @@ const prevButtons = document.querySelectorAll('.btn-prev');
 // Current step tracker
 let currentStep = 0;
 
-// Update progress bar
 function updateProgressBar() {
     const progressPercentage = (currentStep / (steps.length - 1)) * 100;
     // update progress
@@ -153,9 +152,9 @@ prevButtons.forEach((button, index) => {
     });
 });
 
-function refreshSteps() {
-    if (isContextMode(["id", "excel", "selection" , "excelaliquote", "selectionaliquote"]))
-        disabled ("btn-creer", (Object.keys(filterModified(_DATAS)).length > 0) === false);
+function refreshSteps() {    
+    if (isContextMode(["id", "excel", "selection", "excelaliquote", "selectionaliquote"]))
+        disabled ("btn-creer", (Object.keys(filterModified(_DATAS)).length > 1) === false);
     else disabled ("btn-creer", false);
 }
 

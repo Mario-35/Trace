@@ -99,7 +99,7 @@ getElement('prelevement').addEventListener('change', (event) => {
 // modification du numéro
 getElement('numero').addEventListener('change', (event) => {
     event.preventDefault();
-   updateIdentification();
+    updateIdentification();
 });
 
 // Select type
@@ -118,22 +118,6 @@ getElement("latitude").addEventListener("change", (event) => {
 getElement("longitude").addEventListener("change", (event) => {
     event.preventDefault();
    cleanCulture();
-});
-
-getElement("etat").addEventListener("change", (event) => {
-    modifiedValue("etat");
-});
-
-getElement("analyses").addEventListener("change", (event) => {
-    modifiedValue("analyses");
-});
-
-getElement("libre").addEventListener("change", (event) => {
-    modifiedValue("libre");
-});
-
-getElement("caracterisation").addEventListener("change", (event) => {
-    modifiedValue("caracterisation");
 });
 
 getElement("btn-libre").addEventListener("click", (event) => {
@@ -192,16 +176,6 @@ getElement('dossier').addEventListener('blur', async (event) => {
         }
     }    
 });
-
-const inputs = document.getElementsByTagName('input');
-
-for(var i=0; i < inputs.length; i++){
- if(inputs[i].getAttribute('type')=='text' && inputs[i].name.startsWith('stockage')) {
-    inputs[i].addEventListener("change", (e) =>
-        modifiedValue('stockage')
-    );
- }
-}
 
 // chargement d'infos à partir du nom de programme
 getElement('btn-events').addEventListener('click', async (event) => {

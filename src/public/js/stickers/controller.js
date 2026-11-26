@@ -44,16 +44,16 @@ function sticker_start(values) {
         modifiedValue("etiquette");
     })
 
-    // changement de texte libre
+    // free text change
     getElement("texte").addEventListener("blur", function(event) {
         event.preventDefault();
         const tmp = toJson("etiquette");
         modifiedValue("etiquette");
         if (texte.value.trim() === "") {
-        delete tmp[getElement("elementLabel").innerText].value ;
-        tmp[getElement("elementLabel").innerText].key =  getElement("element").value;
-        tmp[getElement("elementLabel").innerText].value = getElement("element").value;
-        return;
+            delete tmp[getElement("elementLabel").innerText].value ;
+            tmp[getElement("elementLabel").innerText].key =  getElement("element").value;
+            tmp[getElement("elementLabel").innerText].value = getElement("element").value;
+            return;
         };   
         tmp[getElement("elementLabel").innerText].key = null;
         tmp[getElement("elementLabel").innerText].value = getElement("texte").value;
@@ -61,7 +61,7 @@ function sticker_start(values) {
         getElement("etiquette").value = JSON.stringify(tmp);
     });
 
-    // bounton impression d'étiquette
+    // print button
     if (getElement("testPrintEtiquette"))
         getElement("testPrintEtiquette").addEventListener("click", async function(event) {
             event.preventDefault();

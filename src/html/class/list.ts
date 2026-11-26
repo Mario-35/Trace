@@ -11,12 +11,12 @@ import { dataBase } from "../../db/base";
 import { CoreHtmlView } from "./core";
 
 export class List extends CoreHtmlView {
-    constructor(name: String, excel?: boolean) {
+    constructor(name: String, resetFilter: boolean, excel?: boolean) {
         super();		
-        this.createIndexHtmlString(name, excel);
+        this.createIndexHtmlString(name, resetFilter, excel);
     }
     
-    createIndexHtmlString(name: String, excel?: boolean) {
+    createIndexHtmlString(name: String, resetFilter: boolean, excel?: boolean) {
 		const listCols:any = [];
 		const src = dataBase[name as keyof object];		
 		Object.keys(src.columns).filter((e: any) => src.columns[e].list === true || src.columns[e].infos).forEach(e => {
@@ -109,7 +109,7 @@ export class List extends CoreHtmlView {
 </body> 
 <script src="/js/api.js"></script>
 // global values
-<script>const structure = ${JSON.stringify(listCols)}</script>
+<script>const resetFilter = ${resetFilter}; const structure = ${JSON.stringify(listCols)};</script>
 <script src="/js/configuration.js"></script>
 <script src="/js/constants.js"></script>
 <script src="/js/all.js"></script>

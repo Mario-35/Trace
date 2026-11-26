@@ -3,7 +3,7 @@ document.querySelector("html").setAttribute("data-bs-theme", "dark");
 class JsonTable {
 	// get options parameters
 	constructor(options) {
-		this.localSave = options.mario || JSON.parse(localStorage.getItem('filters')) || {};
+		this.localSave = resetFilter === true ? {} : JSON.parse(localStorage.getItem('filters')) || {};
 		this.jsonUrl = options.jsonUrl || "";
 		this.addUrl = options.addUrl || "";
 		this.seeUrl  = options.seeUrl || "";
@@ -46,9 +46,11 @@ class JsonTable {
 	}
 	// remove all filters on the page
 	cleanFilter() {
-		delete this.localSave[getElementText("nameType")];
-		localStorage.setItem('filters', '{}');
-		getElement("globalSearch").value = "";
+		if (resetFilter != true) {
+			delete this.localSave[getElementText("nameType")];
+			localStorage.setItem('filters', '{}');
+			getElement("globalSearch").value = "";
+		}
 		this.jsonUrl = window.location.origin + `/list/${getElementText("nameType")}`;
 	}
 	// remove one filter
@@ -57,6 +59,12 @@ class JsonTable {
 		if(this.localSave[nameType]) {
 			delete this.localSave[nameType][key];
 		}
+	}
+	
+	writeFilter() {
+		// save filters to survive page change
+		if (resetFilter != true)
+			localStorage.setItem('filters', JSON.stringify(this.localSave));
 	}
 	// add a filter to filter list
 	addToFilter(key, value) {
@@ -69,8 +77,7 @@ class JsonTable {
 		else 
 			this.localSave[nameType][key] = value;
 
-		// save filters to survive page change
-		localStorage.setItem('filters', JSON.stringify(this.localSave));
+		this.writeFilter();
 	}
 	// raz button
 	razFilter() {
@@ -316,7 +323,10 @@ class JsonTable {
 						const selectSelect = document.createElement("select");
 						selectSelect.style.cssText = 'font-size: 14px;';
 						selectSelect.className = "form-control filter";
-						selectSelect.innerHTML = `<option value="">Tous</option>`;
+						if (this.localSave[nameType] && Object.keys(this.localSave[nameType]).includes(column.key)) {							
+							selectSelect.innerHTML = `<option value="">${this.localSave[nameType][column.key]}</option>`;
+						} else 
+							selectSelect.innerHTML = `<option value="">Tous</option>`;
 						const uniqueValues = [...new Set(this.data.map((row) => row[column.key]))];
 						uniqueValues.forEach((value) => {
 							const option = document.createElement("option");

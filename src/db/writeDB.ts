@@ -21,7 +21,7 @@ export async function writeDB() {
           path.join(__dirname, "../import", tableName + ".json"),
           JSON.stringify(String(datas), null, 4),
           "utf8",
-          () => console.log(`Data written to ${tableName}'.json' as JSON.`)
+          () => console.info(`Data written to ${tableName}'.json' as JSON.`)
         );
       })
     }

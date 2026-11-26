@@ -63,54 +63,53 @@ pagesRoutes.get("/" + dataBase.passeports.singular + "-add.html", async (req, re
 
 // sites page
 pagesRoutes.get("/" + dataBase.sites.name + ".html", async (req, res) => {
-  const html = new List(dataBase.sites.name)
+  const html = new List(dataBase.sites.name, false)
   res.send(html.toString())
 })
 
 // evenements page
 pagesRoutes.get("/" + dataBase.evenements.name + ".html", async (req, res) => {
-  const html = new List(dataBase.evenements.name)
+  const html = new List(dataBase.evenements.name, false)
   res.send(html.toString())
 })
 
 // passeports page
 pagesRoutes.get("/" + dataBase.passeports.name, async (req, res) => {
-  setFilter(undefined);
   const html = new List(dataBase.passeports.name, true)
   res.send(html.toString())
 })
 
 // sites page
 pagesRoutes.get("/" + dataBase.passeports.name + ".html", async (req, res) => {
-  const html = new List(dataBase.passeports.name)
+  const html = new List(dataBase.passeports.name, false)
   res.send(html.toString())
 })
 
 // passeports page
 pagesRoutes.get("/" + dataBase.passeports.name + "-traiter.html", async (req, res) => {
   setFilter("etat = 'Crée' AND passeport NOTNULL");
-  const html = new List(dataBase.echantillons.name, true)
+  const html = new List(dataBase.echantillons.name, true, false)
   res.send(html.toString())
 })
 
 
 // campagnes page
 pagesRoutes.get("/" + dataBase.campagnes.name + ".html", async (req, res) => {
-  const html = new List(dataBase.campagnes.name)
+  const html = new List(dataBase.campagnes.name, false, false)
   res.send(html.toString())
 })
 
 // echantillons page
 pagesRoutes.get("/" + dataBase.echantillons.name + ".html", async (req, res) => {
   setFilter(undefined);
-  const html = new List(dataBase.echantillons.name, true);
+  const html = new List(dataBase.echantillons.name, (req.url.includes("passeport=")), true);
   res.send(html.toString())
 });
 
 // echantillons page
 pagesRoutes.get("/" + dataBase.echantillons.name + "-traiter.html", async (req, res) => {
   setFilter("etat = 'Crée'");
-  const html = new List(dataBase.echantillons.name, true)
+  const html = new List(dataBase.echantillons.name, true, false)
   res.send(html.toString())
 })
 

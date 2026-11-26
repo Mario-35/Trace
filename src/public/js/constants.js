@@ -94,12 +94,13 @@ function changeValueInJson(name, key, value) {
     setElementValue(name, JSON.stringify(tmp));
 };
 
-function modifiedValue(element) {    
-    const elem = getElement(element);
-    if (elem) {
-        elem.setAttribute("modified", true);
+// add modified attribute to track modfifed items
+function modifiedValue(element) {
+    element = getElement(element);
+    if (element) {
+        element.setAttribute("modified", true);
+        refreshSteps();
     }
-    refreshSteps();
 };
 
 

@@ -133,6 +133,10 @@ export class CoreHtmlView {
     return hrefs.map(href => `<link rel="stylesheet" href="${href}">`).join("")
   }
     
+  onChange() {
+    return 'onchange="modifiedValue(this)"';
+  }
+
   progressHeaders(hrefs: string[]) {
     return hrefs.map((name, index) => `<div class="step" id="step-${index + 1}">
                         <span>
@@ -167,13 +171,13 @@ export class CoreHtmlView {
 
   inputText(options: IHTMLOptions) {
     return `${this.inputlabel(options)}
-        <input type="text" id="${options.name}" name="${options.name}" class="form-control" ${ options.max ? `maxlength="${options.max}"` : ''}  placeholder="${options.label}"  ${options.canedit ? `canedit="${options.canedit}"` : '' } ${options.json ? `json="${options.json}"`  : ''} ${options.readonly ? 'readonly' : ''} ${options.disabled ? 'disabled' : ''} />                           
+        <input type="text" id="${options.name}" name="${options.name}" class="form-control" ${ options.max ? `maxlength="${options.max}"` : ''}  placeholder="${options.label}"  ${options.canedit ? `canedit="${options.canedit}"` : '' } ${options.json ? `json="${options.json}"`  : ''} ${options.readonly ? 'readonly' : ''} ${options.disabled ? 'disabled' : ''} ${this.onChange()} />                           
         ${options.error ? this.inputError(options) : ''} `;				
   }
 
   inputDataList(options: IHTMLOptions) {
     return `${this.inputlabel(options)}
-        <input list="${options.name}-list" id="${options.name}" name="${options.name}" class="form-control" ${ options.max ? `maxlength="${options.max}"` : ''}  placeholder="${options.label}"  ${options.canedit ? `canedit="${options.canedit}"` : '' } ${options.json ? `json="${options.json}"`  : ''} ${options.readonly ? 'readonly' : ''} ${options.disabled ? 'disabled' : ''} />                           
+        <input list="${options.name}-list" id="${options.name}" name="${options.name}" class="form-control" ${ options.max ? `maxlength="${options.max}"` : ''}  placeholder="${options.label}"  ${options.canedit ? `canedit="${options.canedit}"` : '' } ${options.json ? `json="${options.json}"`  : ''} ${options.readonly ? 'readonly' : ''} ${options.disabled ? 'disabled' : ''} ${this.onChange()}/>                           
         ${options.error ? this.inputError(options) : ''} 
         <datalist id="${options.name}-list"></datalist>`;				
   }
@@ -215,7 +219,7 @@ export class CoreHtmlView {
   inputSelect(options: IHTMLOptions, parDef: string) {
     return `<div class="form-group row-${options.size || 1}${options.invisible ? ' invisible' : ''}">
         ${this.inputlabel(options)}
-        <select class="form-control" id="${options.name}" name="${options.name}" ${options.max ? `maxlength="${options.max}"` : ''} ${options.canedit ? `canedit="${options.canedit}"` : '' } ${options.readonly ? 'readonly' : ''}> 
+        <select class="form-control" id="${options.name}" name="${options.name}" ${options.max ? `maxlength="${options.max}"` : ''} ${options.canedit ? `canedit="${options.canedit}"` : '' } ${options.readonly ? 'readonly' : ''} ${this.onChange()}> 
         <option selected="selected">${parDef}</option>
         </select>
         ${options.error ? this.inputError(options) : ''}

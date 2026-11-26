@@ -195,8 +195,7 @@ async function start() {
         setReadOnly(Object.keys(_STORE.datas[0]).filter(e => e !== "etat"));
         // showParentClass("etat",'form-group'); 
         // showParentClass('caracterisation', 'form-group'); 
-        removeReadOnly("analyses");
-        removeReadOnly("libre");
+        removeReadOnly(["analyses", "libre","programme"]);
         if (!["Crée", "Importé"].includes(_STORE.datas[0].etat)) removeDisabled("btn-aliquote");
         // get the range lines
         setRange();
