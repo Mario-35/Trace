@@ -113,7 +113,6 @@ function loadValue(elementName, value) {
             case "checkbox":
                 elem.checked = value === true;
                 break;
-
             case "select-one":
                 elem.value = value;
                 break;
@@ -125,8 +124,11 @@ function loadValue(elementName, value) {
                 if (list) 
                     new editingList(list, "Analyses effectuées", "Ajouter une analyses", value);                       
                 else elem.value = isNaN(value) ? value : +value;
-                break;  
-            default:
+                break; 
+            case "text":
+                elem.value = value;                 
+                break; 
+            default:        
                 log(`${elem.name} error 🡺 ${elem.type}`);
                 break;
         }
